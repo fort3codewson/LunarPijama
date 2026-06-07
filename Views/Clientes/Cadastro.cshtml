@@ -1,0 +1,46 @@
+@model LunarPijamas.Models.Cliente
+
+@{
+    ViewData["Title"] = "Cadastro";
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div style="background-color: white; border-radius: 15px; padding: 2rem; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);">
+                <h1 style="color: #1D1D54; text-align: center; margin-bottom: 2rem;">Criar Conta</h1>
+
+                <form method="post">
+                    <div class="mb-3">
+                        <label for="nome" class="form-label">Nome Completo</label>
+                        <input type="text" class="form-control" id="nome" name="nome" required>
+                        <span class="text-danger">@Html.ValidationMessage("Nome")</span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="email" class="form-label">E-mail</label>
+                        <input type="email" class="form-control" id="email" name="email" required>
+                        <span class="text-danger">@Html.ValidationMessage("Email")</span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="senha" class="form-label">Senha</label>
+                        <input type="password" class="form-control" id="senha" name="senha" required>
+                        <span class="text-danger">@Html.ValidationMessage("Senha")</span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="endereco" class="form-label">Endereço</label>
+                        <input type="text" class="form-control" id="endereco" name="endereco">
+                    </div>
+
+                    <button type="submit" class="btn btn-primary w-100 mb-3">Cadastrar</button>
+                </form>
+
+                <p style="text-align: center; color: #666666;">
+                    Já tem conta? <a href="/Clientes/Login" style="color: #F85BBD; font-weight: 600;">Faça login aqui</a>
+                </p>
+            </div>
+        </div>
+    </div>
+</div>

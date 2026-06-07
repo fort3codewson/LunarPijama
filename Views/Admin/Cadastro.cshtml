@@ -1,0 +1,51 @@
+@{
+    ViewData["Title"] = "Criar Conta de Administrador";
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-5">
+            <div style="background-color: white; border-radius: 15px; padding: 2rem; box-shadow: 0 4px 12px rgba(0,0,0,0.08);">
+                <div style="text-align:center; margin-bottom:1.5rem;">
+                    <div style="font-size:2.5rem;">🔐</div>
+                    <h1 style="color: #1D1D54; font-size:1.6rem;">Configuração do Administrador</h1>
+                    <p style="color:#888; font-size:0.9rem;">Esta conta só pode ser criada <strong>uma única vez</strong>.</p>
+                </div>
+
+                @if (!string.IsNullOrEmpty(TempData["Error"] as string))
+                {
+                    <div class="alert alert-danger">@TempData["Error"]</div>
+                }
+                @if (!string.IsNullOrEmpty(ViewBag.Error as string))
+                {
+                    <div class="alert alert-danger">@ViewBag.Error</div>
+                }
+
+                <form method="post">
+                    <div class="mb-3">
+                        <label class="form-label">E-mail do Administrador</label>
+                        <input type="email" class="form-control" name="email" required placeholder="admin@lunarpijamas.com" />
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Senha</label>
+                        <input type="password" class="form-control" name="senha" required placeholder="Mínimo 6 caracteres" />
+                    </div>
+                    <div class="mb-4">
+                        <label class="form-label">Confirmar Senha</label>
+                        <input type="password" class="form-control" name="confirmarSenha" required placeholder="Repita a senha" />
+                    </div>
+
+                    <div style="background:#FFF5FA; border-radius:10px; padding:1rem; margin-bottom:1.5rem; font-size:0.85rem; color:#666;">
+                        ⚠️ <strong>Atenção:</strong> O dispositivo usado no <strong>primeiro login</strong> será o único autorizado a acessar o painel administrativo.
+                    </div>
+
+                    <button type="submit" class="btn btn-primary w-100">Criar Conta de Administrador</button>
+                </form>
+
+                <p style="text-align:center; margin-top:1rem; font-size:0.85rem; color:#aaa;">
+                    <a href="/Admin/Login" style="color:#F85BBD;">Já tem conta? Fazer login</a>
+                </p>
+            </div>
+        </div>
+    </div>
+</div>

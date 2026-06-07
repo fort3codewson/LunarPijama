@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - LunarPijamas</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-light">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="/">🌙 LunarPijamas</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+                    aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/Produtos">Produtos</a>
+                    </li>
+
+                    @if (Context.Session.GetString("AdminLogado") == "true")
+                    {
+                        <!-- Menu exclusivo do Administrador -->
+                        <li class="nav-item">
+                            <a class="nav-link" href="/Carrinho">Carrinho</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link fw-bold" href="/Dashboard" style="color: #F85BBD;">
+                                ⚙️ Dashboard
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <span class="nav-link" style="color:#1D1D54;">
+                                🛡️ @Context.Session.GetString("AdminEmail")
+                            </span>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="/Admin/Logout">Sair</a>
+                        </li>
+                    }
+                    else if (Context.Session.GetInt32("ClienteId") != null)
+                    {
+                        <!-- Menu do Cliente logado -->
+                        <li class="nav-item">
+                            <a class="nav-link" href="/Carrinho">Carrinho</a>
+                        </li>
+                        <li class="nav-item">
+                            <span class="nav-link">Olá, @Context.Session.GetString("ClienteNome")</span>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="/Clientes/Logout">Sair</a>
+                        </li>
+                    }
+                    else
+                    {
+                        <!-- Menu visitante -->
+                        <li class="nav-item">
+                            <a class="nav-link" href="/Carrinho">Carrinho</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="/Clientes/Login">Login</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="/Clientes/Cadastro">Cadastro</a>
+                        </li>
+                    }
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <main role="main" class="pb-3">
+        @RenderBody()
+    </main>
+
+    <footer class="border-top footer text-muted mt-5 pt-3 pb-3">
+        <div class="container text-center">
+            <p>&copy; 2026 LunarPijamas - Conforto e Estilo para Dormir. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

@@ -1,0 +1,38 @@
+@{
+    ViewData["Title"] = "Login";
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div style="background-color: white; border-radius: 15px; padding: 2rem; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);">
+                <h1 style="color: #1D1D54; text-align: center; margin-bottom: 2rem;">Login</h1>
+
+                @if (ViewBag.Error != null)
+                {
+                    <div class="alert alert-danger">@ViewBag.Error</div>
+                }
+                @if (TempData["Error"] != null)
+                {
+                    <div class="alert alert-danger">@TempData["Error"]</div>
+                }
+
+                <form method="post">
+                    <div class="mb-3">
+                        <label class="form-label">E-mail</label>
+                        <input type="email" class="form-control" name="email" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Senha</label>
+                        <input type="password" class="form-control" name="senha" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary w-100 mb-3">Entrar</button>
+                </form>
+
+                <p style="text-align: center; color: #666666;">
+                    Não tem conta? <a href="/Clientes/Cadastro" style="color: #F85BBD; font-weight: 600;">Cadastre-se aqui</a>
+                </p>
+            </div>
+        </div>
+    </div>
+</div>

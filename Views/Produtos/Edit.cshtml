@@ -1,0 +1,83 @@
+@model LunarPijamas.Models.Produto
+
+@{
+    ViewData["Title"] = "Editar Produto";
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div style="background-color: white; border-radius: 15px; padding: 2rem; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);">
+                <h1 style="color: #1D1D54; margin-bottom: 2rem;">Editar Produto</h1>
+
+                <form method="post">
+                    <input type="hidden" asp-for="Id" />
+
+                    <div class="mb-3">
+                        <label asp-for="Nome" class="form-label">Nome do Produto</label>
+                        <input asp-for="Nome" class="form-control" />
+                        <span class="text-danger" asp-validation-for="Nome"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="Descricao" class="form-label">Descrição</label>
+                        <textarea asp-for="Descricao" class="form-control" rows="3"></textarea>
+                        <span class="text-danger" asp-validation-for="Descricao"></span>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label asp-for="Preco" class="form-label">Preço (R$)</label>
+                            <input asp-for="Preco" class="form-control" step="0.01" />
+                            <span class="text-danger" asp-validation-for="Preco"></span>
+                        </div>
+
+                        <div class="col-md-6 mb-3">
+                            <label asp-for="Estoque" class="form-label">Estoque</label>
+                            <input asp-for="Estoque" class="form-control" />
+                            <span class="text-danger" asp-validation-for="Estoque"></span>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-4 mb-3">
+                            <label asp-for="Categoria" class="form-label">Categoria</label>
+                            <select asp-for="Categoria" class="form-control">
+                                <option value="Feminino">Feminino</option>
+                                <option value="Masculino">Masculino</option>
+                                <option value="Unissex">Unissex</option>
+                            </select>
+                            <span class="text-danger" asp-validation-for="Categoria"></span>
+                        </div>
+
+                        <div class="col-md-4 mb-3">
+                            <label asp-for="Tamanho" class="form-label">Tamanho</label>
+                            <select asp-for="Tamanho" class="form-control">
+                                <option value="P">P</option>
+                                <option value="M">M</option>
+                                <option value="G">G</option>
+                                <option value="GG">GG</option>
+                            </select>
+                            <span class="text-danger" asp-validation-for="Tamanho"></span>
+                        </div>
+
+                        <div class="col-md-4 mb-3">
+                            <label asp-for="Cor" class="form-label">Cor</label>
+                            <input asp-for="Cor" class="form-control" />
+                            <span class="text-danger" asp-validation-for="Cor"></span>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="ImagemUrl" class="form-label">URL da Imagem</label>
+                        <input asp-for="ImagemUrl" class="form-control" />
+                        <span class="text-danger" asp-validation-for="ImagemUrl"></span>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary w-100 mb-2">Salvar Alterações</button>
+                    <a href="/Produtos" class="btn btn-outline-secondary w-100">Cancelar</a>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

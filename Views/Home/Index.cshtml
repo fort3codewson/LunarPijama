@@ -1,0 +1,50 @@
+﻿@model List<LunarPijamas.Models.Produto>
+
+@{
+    ViewData["Title"] = "Home";
+}
+
+<div class="hero">
+    <div class="hero-container">
+        <h1>Bem-vindo à <span class="highlight">LunarPijamas</span></h1>
+        <p>Descubra o conforto perfeito para suas noites tranquilas com nossos pijamas exclusivos.</p>
+        <a href="/Produtos" class="btn btn-primary mt-3">Explorar Produtos</a>
+    </div>
+</div>
+
+<div class="container">
+    <h2 class="text-center mb-4" style="color: #1D1D54;">Destaques da Semana</h2>
+    <div class="row">
+        @if (Model.Any())
+        {
+            @foreach (var produto in Model)
+            {
+                <div class="col-md-6 col-lg-3">
+                    <div class="product-card">
+                        <img src="@produto.ImagemUrl" alt="@produto.Nome" class="img-fluid">
+                        <div class="product-info">
+                            <h5 class="product-name">@produto.Nome</h5>
+                            <p class="product-description">@produto.Descricao</p>
+                            <div class="product-price">R$ @produto.Preco.ToString("F2")</div>
+                            <div class="product-meta">
+                                <small>Tamanho: @produto.Tamanho | Cor: @produto.Cor</small>
+                            </div>
+                            <div class="product-actions">
+                                <a href="/Produtos/Details/@produto.Id" class="btn btn-primary">Ver Produto</a>
+                                <a href="/Carrinho/Adicionar/@produto.Id" class="btn btn-secondary">Adicionar</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+        }
+        else
+        {
+            <div class="col-12">
+                <div class="alert alert-info text-center">
+                    Nenhum destaque disponível no momento. Confira nossos produtos na página de produtos.
+                </div>
+            </div>
+        }
+    </div>
+</div>

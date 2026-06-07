@@ -1,0 +1,200 @@
+@{
+    ViewData["Title"] = "Dashboard Administrativo";
+    var totalVendas = ViewBag.TotalVendas ?? 0m;
+    var totalProdutos = ViewBag.TotalProdutos ?? 0;
+    var totalClientes = ViewBag.TotalClientes ?? 0;
+    var estoqueBaixo = ViewBag.EstoqueBaixo as List<LunarPijamas.Models.Produto> ?? new List<LunarPijamas.Models.Produto>();
+    var maisVendidos = ViewBag.MaisVendidos as List<dynamic> ?? new List<dynamic>();
+    var produtos = ViewBag.Produtos as List<LunarPijamas.Models.Produto> ?? new List<LunarPijamas.Models.Produto>();
+    var produtosComVendas = ViewBag.ProdutosComVendas as List<int> ?? new List<int>();
+}
+
+<div class="container mt-5">
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show">
+            @TempData["Success"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    }
+    @if (TempData["Error"] != null)
+    {
+        <div class="alert alert-danger alert-dismissible fade show">
+            @TempData["Error"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    }
+
+    <h1 style="color: #1D1D54; margin-bottom: 2rem;">Dashboard Administrativo</h1>
+
+    <div class="row">
+        <div class="col-md-6 col-lg-3">
+            <div class="dashboard-card">
+                <h3>Faturamento Total</h3>
+                <div class="dashboard-metric">R$ @totalVendas.ToString("F2")</div>
+                <div class="dashboard-label">Vendas realizadas</div>
+            </div>
+        </div>
+
+        <div class="col-md-6 col-lg-3">
+            <div class="dashboard-card">
+                <h3>Total de Produtos</h3>
+                <div class="dashboard-metric">@totalProdutos</div>
+                <div class="dashboard-label">Itens cadastrados</div>
+            </div>
+        </div>
+
+        <div class="col-md-6 col-lg-3">
+            <div class="dashboard-card">
+                <h3>Estoque Baixo</h3>
+                <div class="dashboard-metric" style="color: #ff6b6b;">@estoqueBaixo.Count</div>
+                <div class="dashboard-label">Produtos com menos de 5 unidades</div>
+            </div>
+        </div>
+
+        <div class="col-md-6 col-lg-3">
+            <div class="dashboard-card">
+                <h3>Clientes</h3>
+                <div class="dashboard-metric" style="color: #F85BBD;">@totalClientes</div>
+                <div class="dashboard-label">Clientes cadastrados</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row mt-4">
+        <div class="col-md-6">
+            <div class="dashboard-card">
+                <h3>Alertas de Estoque Baixo</h3>
+                @if (estoqueBaixo.Any())
+                {
+                    <div class="alert alert-warning">
+                        <ul style="margin: 0; padding-left: 1.5rem;">
+                            @foreach (var produto in estoqueBaixo)
+                            {
+                                <li>
+                                    <strong>@produto.Nome</strong> — @produto.Estoque unidade(s)
+                                    <a href="/Produtos/Edit/@produto.Id" class="btn btn-xs btn-sm btn-outline-warning ms-2" style="font-size:0.75rem; padding:1px 8px;">Repor estoque</a>
+                                </li>
+                            }
+                        </ul>
+                    </div>
+                }
+                else
+                {
+                    <p style="color: #666666;">Nenhum produto com estoque baixo no momento.</p>
+                }
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="dashboard-card">
+                <h3>Produtos Mais Vendidos</h3>
+                @if (maisVendidos.Any())
+                {
+                    <table class="table table-sm">
+                        <thead>
+                            <tr style="color: #1D1D54;">
+                                <th>Produto</th>
+                                <th>Qtd. Vendida</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var item in maisVendidos)
+                            {
+                                <tr>
+                                    <td>@item.Nome</td>
+                                    <td><strong>@item.Total</strong></td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                }
+                else
+                {
+                    <p style="color: #666666;">Nenhuma venda registrada ainda.</p>
+                }
+            </div>
+        </div>
+    </div>
+
+    <div class="row mt-4">
+        <div class="col-12">
+            <a href="/Produtos/Create" class="btn btn-primary">+ Adicionar Novo Produto</a>
+            <a href="/Produtos" class="btn btn-secondary">Ver Loja</a>
+        </div>
+    </div>
+
+    <div class="row mt-4">
+        <div class="col-12">
+            <div class="dashboard-card">
+                <h3>Produtos Cadastrados</h3>
+                <p style="font-size:0.85rem; color:#888; margin-bottom:1rem;">
+                    Produtos marcados com <span class="badge bg-info text-dark">tem vendas</span> tiveram seus registros de venda removidos ao serem excluídos.
+                </p>
+                @if (produtos.Any())
+                {
+                    <div class="table-responsive">
+                        <table class="table table-striped align-middle">
+                            <thead>
+                                <tr>
+                                    <th>Nome</th>
+                                    <th>Categoria</th>
+                                    <th>Preço</th>
+                                    <th>Estoque</th>
+                                    <th>Status</th>
+                                    <th>Ações</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var produto in produtos)
+                                {
+                                    <tr>
+                                        <td><strong>@produto.Nome</strong></td>
+                                        <td><small>@produto.Categoria</small></td>
+                                        <td>R$ @produto.Preco.ToString("F2")</td>
+                                        <td>
+                                            @if (produto.Estoque == 0)
+                                            {
+                                                <span class="badge bg-danger">Esgotado</span>
+                                            }
+                                            else if (produto.Estoque < 5)
+                                            {
+                                                <span class="badge bg-warning text-dark">@produto.Estoque un.</span>
+                                            }
+                                            else
+                                            {
+                                                <span class="badge bg-success">@produto.Estoque un.</span>
+                                            }
+                                        </td>
+                                        <td>
+                                            @if (produtosComVendas.Contains(produto.Id))
+                                            {
+                                                <span class="badge bg-info text-dark">tem vendas</span>
+                                            }
+                                            else
+                                            {
+                                                <span class="badge bg-light text-muted">sem vendas</span>
+                                            }
+                                        </td>
+                                        <td>
+                                            <a href="/Produtos/Edit/@produto.Id" class="btn btn-sm btn-warning me-1">Editar</a>
+                                            <a href="/Produtos/Delete/@produto.Id"
+                                               class="btn btn-sm btn-danger"
+                                               onclick="return confirm('Excluir \"@produto.Nome\"?\n@(produtosComVendas.Contains(produto.Id) ? "⚠️ Este produto possui vendas registradas. Os registros de venda vinculados também serão removidos." : "Esta ação não pode ser desfeita.")');">
+                                                Excluir
+                                            </a>
+                                        </td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                }
+                else
+                {
+                    <p style="color: #666666;">Nenhum produto cadastrado.</p>
+                }
+            </div>
+        </div>
+    </div>
+</div>
