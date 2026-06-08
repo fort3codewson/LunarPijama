@@ -261,3 +261,4 @@ C:\PROJETOS\LunarPijamas2\obj\Debug\net8.0\refint\LunarPijamas.dll
 C:\PROJETOS\LunarPijamas2\obj\Debug\net8.0\LunarPijamas.pdb
 C:\PROJETOS\LunarPijamas2\obj\Debug\net8.0\LunarPijamas.genruntimeconfig.cache
 C:\PROJETOS\LunarPijamas2\obj\Debug\net8.0\ref\LunarPijamas.dll
+C:\PROJETOS\LunarPijamas2\obj\Debug\net8.0\LunarPijamas.sourcelink.json

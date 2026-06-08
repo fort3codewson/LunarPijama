@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("LunarPijamas")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+ce92f0b49d9c7c82a915f0f09b8c20bbaa5f9800")]
 [assembly: System.Reflection.AssemblyProductAttribute("LunarPijamas")]
 [assembly: System.Reflection.AssemblyTitleAttribute("LunarPijamas")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

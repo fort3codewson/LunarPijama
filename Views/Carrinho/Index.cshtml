@@ -24,7 +24,7 @@
                     <div class="cart-item">
                         <div class="cart-item-info">
                             <div class="cart-item-name">@item.Produto?.Nome ?? "Produto"</div>
-                            <div class="cart-item-price">R$ @item.PrecoUnitario.ToString("F2") cada</div>
+                            <div class="cart-item-price">R$ @(item.PrecoUnitario.ToString("F2")) cada</div>
                             <div class="d-flex align-items-center mt-2 gap-2">
                                 <a href="/Carrinho/DiminuirQtd/@item.ProdutoId" class="btn btn-sm btn-outline-secondary" style="width:30px;height:30px;padding:0;line-height:28px;text-align:center;">−</a>
                                 <span style="min-width:28px;text-align:center;font-weight:600;">@item.Quantidade</span>
@@ -34,7 +34,7 @@
                         </div>
                         <div style="text-align: right; min-width:100px;">
                             <div style="font-size: 1.3rem; font-weight: 700; color: #F85BBD;">
-                                R$ @(item.Quantidade * item.PrecoUnitario).ToString("F2")
+                                R$ @( (item.Quantidade * item.PrecoUnitario).ToString("F2") )
                             </div>
                         </div>
                     </div>
@@ -54,7 +54,7 @@
 
                     <div class="summary-row">
                         <span>Itens (@Model.Sum(i => i.Quantidade)):</span>
-                        <span>R$ @Model.Sum(i => i.Quantidade * i.PrecoUnitario).ToString("F2")</span>
+                        <span>R$ @(Model.Sum(i => i.Quantidade * i.PrecoUnitario).ToString("F2"))</span>
                     </div>
                     <div class="summary-row">
                         <span>Frete:</span>
@@ -62,7 +62,7 @@
                     </div>
                     <div class="summary-row total">
                         <span>Total:</span>
-                        <span>R$ @Model.Sum(i => i.Quantidade * i.PrecoUnitario).ToString("F2")</span>
+                        <span>R$ @(Model.Sum(i => i.Quantidade * i.PrecoUnitario).ToString("F2"))</span>
                     </div>
 
                     @if (Context.Session.GetInt32("ClienteId") != null)
